@@ -1,0 +1,52 @@
+/*
+ * Ash's Terra-- tree cover dataset mirror
+ * Hosted in North America over a gigabit uplink
+ * Listing: https://earth.dumbserg.al/treecover2000/
+ * Note: Optionally, this needs a custom Terra-- build in order to use concurrent downloads!
+ * The default is 1 which is probably enough but setting it to 8 or so shouldn't hurt, and should be a lot faster
+ * Also, missing tiles will be searched for on both CDNs! This can add up to 1 second of delay per tile generated.
+ * To get around this, build Terra-- with the default tree_cover.json5 *replaced* with this one instead of just
+ * putting this in the config directory.
+ *
+ * @author DaPorkchop_, ashduino101
+ */
+
+[
+    //whole world at max resolution
+    {
+        "dataset": {
+            "urls": [
+                "https://earth.dumbserg.al/treecover2000/13/${x}/${z}.tiff"
+            ],
+            "projection": {
+                "scale": {
+                    "delegate": {
+                        "web_mercator": {
+                            "zoom": 13
+                        }
+                    },
+                    "x": 1.0,
+                    "y": 1.0
+                }
+            },
+            "resolution": 256,
+            "blend": "CUBIC",
+            "parse": {
+                "divide": {
+                    "delegate": {
+                        "parse_tiff": {}
+                    },
+                    "value": 100.0
+                }
+            }
+        },
+        "zooms": 0,
+        "bounds": {
+            "minX": -180.0,
+            "maxX": 180.0,
+            "minZ": -60,
+            "maxZ": 80
+        },
+        "priority": 100.0
+    }
+]
